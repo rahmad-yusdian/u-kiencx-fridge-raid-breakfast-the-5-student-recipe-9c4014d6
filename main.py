@@ -29,13 +29,20 @@ Why it works: the oats and yogurt make the eggs thick and creamy, the bread soak
 
 
 def main():
+    # The gate: /output/entry.txt must be UTF-8 text of 1 to 1000
+    # characters, not only white space. Refuse to write an invalid
+    # recipe rather than submitting one the scorer would mark 0.
+    text = RECIPE.strip("\n")
+    assert text.strip(), "recipe is empty"
+    assert 1 <= len(text) <= 1000, f"recipe is {len(text)} chars, must be 1-1000"
+    text.encode("utf-8")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(RECIPE + "\n")
+        f.write(text + "\n")
     os.chmod(path, 0o644)
-    print(f"Wrote {len(RECIPE)} characters to {path}")
+    print(f"Wrote {len(text)} characters to {path}")
 
 
 if __name__ == "__main__":
